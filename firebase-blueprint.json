@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Wedding invitation details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "slug": { "type": "string" },
+        "groomName": { "type": "string" },
+        "brideName": { "type": "string" },
+        "weddingDate": { "type": "string", "format": "date-time" },
+        "weddingLocation": { "type": "string" },
+        "mapUrl": { "type": "string" },
+        "story": { "type": "string" },
+        "theme": { "type": "string" },
+        "musicUrl": { "type": "string" },
+        "galleryImages": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "slug", "groomName", "brideName", "weddingDate", "weddingLocation"]
+    },
+    "RSVP": {
+      "title": "RSVP",
+      "description": "Guest RSVP response",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "isAttending": { "type": "boolean" },
+        "guestCount": { "type": "integer" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "isAttending"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Store user profiles"
+    },
+    "/invitations/{invitationId}": {
+      "schema": "Invitation",
+      "description": "Store invitation details"
+    },
+    "/invitations/{invitationId}/rsvps/{rsvpId}": {
+      "schema": "RSVP",
+      "description": "Store RSVPs for a specific invitation"
+    }
+  }
+}
